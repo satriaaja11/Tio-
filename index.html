@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reinkarnasi Omega Boy ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pinky: '#FFC0CB',
+                        deepink: '#FF69B4',
+                        soft: '#FFF0F5',
+                    },
+                    fontFamily: {
+                        cute: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .float {
+                animation: floating 3s ease-in-out infinite;
+            }
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #FFC0CB 0%, #FFF0F5 100%);
+            overflow: hidden;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            animation: heartMove linear forwards;
+        }
+
+        @keyframes heartMove {
+            to {
+                transform: translateY(-100vh) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="font-cute min-h-screen flex items-center justify-center">
+
+    <!-- Decorations -->
+    <i class="fa fa-heart text-deepink/30 text-8xl absolute top-10 left-10 float" style="animation-delay: 0s;"></i>
+    <i class="fa fa-moon-o text-deepink/30 text-7xl absolute bottom-20 right-10 float" style="animation-delay: 1s;"></i>
+    <i class="fa fa-star text-yellow-300 text-6xl absolute top-1/2 left-5 float" style="animation-delay: 2s;"></i>
+    <i class="fa fa-gem text-purple-300 text-6xl absolute bottom-10 left-1/3 float" style="animation-delay: 1.5s;"></i>
+
+    <div id="mainContainer" class="relative bg-white/70 backdrop-blur-md rounded-3xl shadow-2xl p-8 md:p-12 max-w-lg w-[90%] text-center border-2 border-deepink/20">
+        
+        <div class="mb-6">
+            <i class="fa fa-magic text-deepink text-5xl mb-4 inline-block" style="animation: spin 10s linear infinite;"></i>
+            <h1 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold text-deepink text-shadow">
+                Reinkarnasi Omega Boy ✨
+            </h1>
+            <p class="text-gray-600 mt-3 text-lg">
+                Apakah kamu siap menerima takdir dan menjadi yang paling kece?
+            </p>
+        </div>
+
+        <div class="mt-10 space-y-4">
+            <button id="btnYes" class="bg-gradient-to-r from-pink-400 to-deepink text-white font-bold py-4 px-10 rounded-full text-xl hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-deepink/50 w-full md:w-auto">
+                <i class="fa fa-check mr-2"></i> MAU!
+            </button>
+            
+            <button id="btnNo" class="bg-gray-200 text-gray-700 font-semibold py-4 px-10 rounded-full text-xl hover:bg-gray-300 transition-all duration-300 shadow-md relative w-full md:w-auto ml-0 md:ml-4">
+                <i class="fa fa-times mr-2"></i> Tidak
+            </button>
+        </div>
+
+        <div id="result" class="mt-8 hidden">
+            <div class="bg-soft p-6 rounded-2xl border border-deepink/30">
+                <i class="fa fa-star text-yellow-400 text-4xl mb-3"></i>
+                <h2 class="text-2xl font-bold text-deepink">Yay! Pilihan Terbaik! 🎉</h2>
+                <p class="text-gray-700 mt-2 leading-relaxed">
+                    Dengan menjadi Omega Boy, kamu memiliki keunikan tersendiri. Kamu lembut namun kuat, setia kawan, dan selalu membawa energi positif. Takdir mu adalah menjadi sosok yang dicintai dan dihormati! Keep shining! ✨💖
+                </p>
+                <button onclick="location.reload()" class="mt-4 bg-deepink text-white py-2 px-6 rounded-full hover:bg-pink-600 transition">
+                    Ulangi Lagi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const btnYes = document.getElementById('btnYes');
+        const result = document.getElementById('result');
+        const mainContainer = document.getElementById('mainContainer');
+
+        // Function to get random position
+        function moveButton() {
+            const windowWidth = window.innerWidth - btnNo.offsetWidth - 40;
+            const windowHeight = window.innerHeight - btnNo.offsetHeight - 40;
+
+            const randomX = Math.max(10, Math.floor(Math.random() * windowWidth));
+            const randomY = Math.max(10, Math.floor(Math.random() * windowHeight));
+
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+            btnNo.style.transition = 'all 0.1s ease';
+        }
+
+        // Event when hovering "No" button
+        btnNo.addEventListener('mouseover', function(e) {
+            // Check if mouse is actually moving over it to avoid stuck
+            if (e.pointerType !== 'touch') {
+                 moveButton();
+            }
+        });
+
+        // Also move when clicked on mobile
+        btnNo.addEventListener('click', moveButton);
+
+        // Event when clicking "Yes"
+        btnYes.addEventListener('click', function() {
+            // Hide buttons
+            btnYes.style.display = 'none';
+            btnNo.style.display = 'none';
+            
+            // Show result
+            result.classList.remove('hidden');
+            result.classList.add('block');
+
+            // Create heart explosion effect
+            createHearts();
+        });
+
+        function createHearts() {
+            const colors = ['#FF69B4', '#FF1493', '#FFC0CB', '#FFFFFF'];
+            for(let i = 0; i < 50; i++) {
+                const heart = document.createElement('i');
+                heart.className = 'fa fa-heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
